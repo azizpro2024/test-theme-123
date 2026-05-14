@@ -1,0 +1,13 @@
+{#
+  Home Page
+  Path: views/pages/index.twig
+#}
+{% extends "layouts.master" %}
+
+{% block content %}
+    <div class="homepage-sections">
+        {% for component in theme.components %}
+            {% component component.path %}
+        {% endfor %}
+    </div>
+{% endblock %}

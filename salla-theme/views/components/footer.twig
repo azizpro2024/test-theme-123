@@ -1,0 +1,79 @@
+{#
+  Global Footer Component
+  Path: views/components/footer.twig
+#}
+<footer class="footer py-16 bg-black text-white border-t border-white/5">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-right">
+            
+            {# 1. معلومات المتجر - تُسحب من الإعدادات العامة #}
+            <div class="footer-col">
+                <div class="footer-logo mb-6">
+                    <img src="{{ store.logo }}" alt="{{ store.name }}" class="max-h-12">
+                </div>
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    {{ store.description }}
+                </p>
+                {# أيقونات التواصل الاجتماعي - تُسحب آلياً من الإعدادات #}
+                <div class="social-links flex gap-4">
+                    {% for social in store.social %}
+                        <a href="{{ social.url }}" target="_blank" class="text-white hover:text-primary transition text-xl">
+                            <i class="fa-brands fa-{{ social.name }}"></i>
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {# 2. القوائم البرمجية - تُسحب من قسم "القوائم" في سلة #}
+            <div class="footer-col">
+                <h4 class="text-primary font-bold mb-6 text-lg">روابط هامة</h4>
+                <ul class="space-y-3">
+                    {% for menu in footer_menu %}
+                        <li>
+                            <a href="{{ menu.url }}" class="text-gray-400 hover:text-white transition text-sm">
+                                {{ menu.title }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            {# 3. معلومات الاتصال والشهادات #}
+            <div class="footer-col">
+                <h4 class="text-primary font-bold mb-6 text-lg">تواصل معنا</h4>
+                <ul class="space-y-4 text-sm text-gray-400">
+                    {% if store.contacts.mobile %}
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-primary"></i>
+                            <span>{{ store.contacts.mobile }}</span>
+                        </li>
+                    {% endif %}
+                    {% if store.contacts.email %}
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-primary"></i>
+                            <span>{{ store.contacts.email }}</span>
+                        </li>
+                    {% endif %}
+                </ul>
+                {# عرض الرقم الضريبي أو معروف إذا وُجد #}
+                {% if store.tax_number %}
+                    <p class="mt-6 text-xs opacity-50">الرقم الضريبي: {{ store.tax_number }}</p>
+                {% endif %}
+            </div>
+
+        </div>
+
+        {# حقوق النشر وطرق الدفع #}
+        <div class="footer-bottom mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-xs text-gray-500">
+                جميع الحقوق محفوظة © {{ "now"|date("Y") }} | {{ store.name }}
+            </p>
+            {# عرض أيقونات الدفع (مدى، فيزا، إلخ) آلياً من سلة #}
+            <div class="payment-methods flex gap-3 grayscale opacity-50">
+                {% for method in store.payment_methods %}
+                    <img src="{{ method.image }}" alt="{{ method.name }}" class="h-6">
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</footer>

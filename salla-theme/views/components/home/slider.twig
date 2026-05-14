@@ -1,0 +1,22 @@
+{#
+  Component: Main Hero Slider
+  Path: views/components/home/slider.twig
+#}
+<section class="main-slider relative overflow-hidden h-[600px]">
+    <div class="swiper-container h-full">
+        <div class="swiper-wrapper">
+            {% for slide in component.slides %}
+                <div class="swiper-slide bg-cover bg-center flex items-center justify-center text-center px-10" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('{{ slide.image }}')">
+                    <div class="slide-content" style="color: {{ component.text_color }};">
+                        {% if slide.sub_title %}<span class="tracking-widest uppercase mb-4 block" style="color: var(--primary-color);">{{ slide.sub_title }}</span>{% endif %}
+                        <h2 class="text-5xl md:text-7xl font-bold mb-6">{{ slide.title }}</h2>
+                        {% if slide.link %}
+                            <a href="{{ slide.link }}" class="btn bg-primary text-black px-10 py-4 font-bold rounded">تسوق الآن</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>

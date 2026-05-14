@@ -1,0 +1,25 @@
+{#
+  Component: Featured Categories
+  Path: views/components/home/categories.twig
+#}
+<section class="featured-categories py-16" style="background-color: {{ component.background_color }}; color: {{ component.text_color }};">
+    <div class="container mx-auto px-4">
+        {% if component.title %}
+            <div class="section-title text-center mb-12">
+                <h2 class="text-3xl font-bold" style="color: {{ component.text_color }};">{{ component.title }}</h2>
+            </div>
+        {% endif %}
+
+        <div class="flex flex-wrap justify-center gap-8 md:gap-16">
+            {% for item in component.categories %}
+                {% set category = item.category %}
+                <a href="{{ category.url }}" class="category-item text-center group">
+                    <div class="w-24 h-24 md:w-32 md:h-32 rounded-full border-2 border-primary p-2 transition-transform group-hover:scale-105 overflow-hidden flex items-center justify-center bg-white/10">
+                        <img src="{{ item.image ?: category.image }}" alt="{{ category.name }}" class="max-w-full h-auto object-contain">
+                    </div>
+                    <span class="mt-4 block font-bold" style="color: {{ component.text_color }};">{{ category.name }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>

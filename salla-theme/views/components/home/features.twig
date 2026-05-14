@@ -1,0 +1,25 @@
+{#
+  Component: Store Features
+  Path: views/components/home/features.twig
+#}
+<section class="features-container py-10" style="background-color: {{ component.background_color }}; color: {{ component.text_color }};">
+    <div class="container mx-auto">
+        {% if component.display_title %}
+            <div class="section-title text-center mb-8">
+                <h2 class="text-2xl font-bold" style="color: {{ component.text_color }};">{{ component.display_title }}</h2>
+            </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            {% for feature in component.features_list %}
+                <div class="feature-item text-center p-4">
+                    <div class="feature-icon mb-4 text-3xl" style="color: var(--primary-color);">
+                        <i class="{{ feature.icon }}"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2" style="color: {{ component.text_color }};">{{ feature.title }}</h4>
+                    <p class="text-sm opacity-70" style="color: {{ component.text_color }};">{{ feature.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

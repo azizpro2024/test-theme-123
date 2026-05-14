@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ theme.lang }}" dir="{{ theme.dir }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{ salla_header }}
+    <link rel="stylesheet" href="{{ 'app.css' | asset }}">
+    <!-- Custom Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Outfit:wght@300;500;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</head>
+<body class="{{ body_class }}">
+    
+    {% component 'header' %}
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% component 'footer' %}
+
+    {{ salla_footer }}
+    <script src="{{ 'app.js' | asset }}"></script>
+</body>
+</html>

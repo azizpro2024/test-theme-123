@@ -1,0 +1,84 @@
+{#
+  Global Header Component with Mobile Menu
+  Path: views/components/header.twig
+#}
+<header class="header fixed w-full top-0 z-50 bg-black/95 backdrop-blur-md border-b border-white/5 py-4 px-6">
+    <div class="container mx-auto flex justify-between items-center">
+        
+        {# 1. أيقونة الهمبرغر للجوال (تظهر فقط في الشاشات الصغيرة) #}
+        <div class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars cursor-pointer"></i>
+        </div>
+
+        {# 2. الشعار #}
+        <div class="logo">
+            <a href="{{ store.url }}">
+                <img src="{{ store.logo }}" alt="{{ store.name }}" class="max-h-8 md:max-h-10">
+            </a>
+        </div>
+
+        {# 3. المنيو للكمبيوتر (مخفي في الجوال) #}
+        <nav class="hidden md:block">
+            <ul class="flex gap-8 list-none">
+                {% for menu in main_menu %}
+                    <li class="relative group">
+                        <a href="{{ menu.url }}" class="text-white hover:text-primary transition font-medium text-sm">
+                            {{ menu.title }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+        {# 4. أيقونات التفاعل #}
+        <div class="header-actions flex items-center gap-4 md:gap-6 text-white">
+            <i class="fa-solid fa-magnifying-glass cursor-pointer hover:text-primary hidden sm:block"></i>
+            <a href="{{ link('login') }}" class="hover:text-primary">
+                <i class="fa-solid fa-user"></i>
+            </a>
+            <div class="cart-wrapper relative cursor-pointer" onclick="salla.cart.open()">
+                <i class="fa-solid fa-bag-shopping text-xl"></i>
+                <span class="cart-count absolute -top-2 -right-2 bg-primary text-black text-[10px] font-bold px-1.5 rounded-full">
+                    {{ cart.items_count }}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    {# 5. القائمة الجانبية للجوال (Mobile Drawer) #}
+    <div id="mobile-menu" class="fixed inset-0 bg-black z-[100] transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-10">
+                <div class="logo-mobile">
+                    <img src="{{ store.logo }}" alt="{{ store.name }}" class="max-h-8">
+                </div>
+                <i class="fa-solid fa-xmark text-3xl text-white cursor-pointer" onclick="toggleMobileMenu()"></i>
+            </div>
+            <ul class="space-y-6 text-right">
+                {% for menu in main_menu %}
+                    <li>
+                        <a href="{{ menu.url }}" class="text-white text-xl font-bold block border-b border-white/5 pb-4">
+                            {{ menu.title }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="mt-10 text-gray-400 space-y-4">
+                <p class="text-sm">تواصل معنا:</p>
+                <div class="flex gap-4 text-2xl">
+                    {% for social in store.social %}
+                        <a href="{{ social.url }}"><i class="fa-brands fa-{{ social.name }}"></i></a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<script>
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('translate-x-full');
+        menu.classList.toggle('translate-x-0');
+    }
+</script>

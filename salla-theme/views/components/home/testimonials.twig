@@ -1,0 +1,32 @@
+{#
+  Component: Dynamic Store Ratings
+  Path: views/components/home/testimonials.twig
+#}
+<section class="store-ratings py-16" style="background-color: {{ component.background_color }}; color: {{ component.text_color }};">
+    <div class="container mx-auto px-4">
+        <div class="section-title text-center mb-12">
+            <h2 class="text-3xl font-bold" style="color: {{ component.text_color }};">آراء عملائنا</h2>
+        </div>
+
+        <salla-slider type="testimonials" id="store-reviews-slider">
+            <div slot="items">
+                {% for rating in store.ratings %}
+                    <div class="swiper-slide p-6">
+                        <div class="rating-card p-8 rounded-xl shadow-sm border border-white/10 h-full flex flex-col items-center text-center bg-white/5">
+                            <div class="stars mb-4 text-yellow-400">
+                                {% for i in 1..5 %}
+                                    <i class="{{ i <= rating.stars ? 'fa-solid' : 'fa-regular' }} fa-star"></i>
+                                {% endfor %}
+                            </div>
+                            <p class="italic mb-6" style="color: {{ component.text_color }}; opacity: 0.9;">"{{ rating.content }}"</p>
+                            <div class="customer-info mt-auto">
+                                <h5 class="font-bold" style="color: {{ component.text_color }};">{{ rating.customer.name }}</h5>
+                                <span class="text-xs opacity-40">{{ rating.created_at|date }}</span>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </salla-slider>
+    </div>
+</section>

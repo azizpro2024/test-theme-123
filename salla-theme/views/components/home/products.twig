@@ -1,0 +1,20 @@
+{#
+  Component: Products Grid
+  Path: views/components/home/products.twig
+#}
+<section class="products-section py-16" style="background-color: {{ component.background_color }}; color: {{ component.text_color }};">
+    <div class="container mx-auto px-4">
+        {% if component.title %}
+            <div class="section-title text-center mb-12">
+                <h2 class="text-3xl font-bold" style="color: {{ component.text_color }};">{{ component.title }}</h2>
+                {% if component.description %}<p class="mt-2 opacity-70" style="color: {{ component.text_color }};">{{ component.description }}</p>{% endif %}
+            </div>
+        {% endif %}
+
+        <salla-products-list 
+            source="{{ component.source }}" 
+            limit="{{ component.limit }}"
+            {% if component.source == 'selected' %} products="{{ component.products|join(',') }}" {% endif %}>
+        </salla-products-list>
+    </div>
+</section>

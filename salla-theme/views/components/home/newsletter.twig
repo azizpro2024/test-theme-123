@@ -1,0 +1,15 @@
+{#
+  Component: Newsletter
+  Path: views/components/home/newsletter.twig
+#}
+<section class="newsletter py-20" style="background-color: {{ component.background_color }}; color: {{ component.text_color }};">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4" style="color: {{ component.text_color }};">انضم إلى مجتمعنا العطري</h2>
+        <p class="mb-8 max-w-xl mx-auto opacity-70">اشترك الآن لتصلك خصومات حصرية وأحدث إصداراتنا.</p>
+        
+        <form class="flex flex-col md:flex-row gap-4 max-w-md mx-auto">
+            <input type="email" placeholder="بريدك الإلكتروني" class="flex-1 px-6 py-4 rounded-md border-none bg-white/10" style="color: {{ component.text_color }};" required>
+            <button type="submit" class="bg-primary text-black font-bold px-8 py-4 rounded-md">اشترك الآن</button>
+        </form>
+    </div>
+</section>

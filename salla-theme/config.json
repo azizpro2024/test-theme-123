@@ -1,0 +1,113 @@
+{
+  "name": "Fakhama Theme",
+  "version": "1.0.0",
+  "author": "Antigravity",
+  "components": [
+    {
+      "name": "main-slider",
+      "title": "سلايدر العروض الرئيسي",
+      "icon": "salla-icon-image",
+      "path": "home.slider",
+      "fields": [
+        { "id": "text_color", "type": "color", "label": "لون النص فوق السلايدر", "default": "#ffffff" },
+        {
+          "id": "slides",
+          "type": "collection",
+          "label": "الصور المتحركة",
+          "fields": [
+            { "id": "image", "type": "image", "label": "الصورة" },
+            { "id": "title", "type": "text", "label": "العنوان الرئيسي" },
+            { "id": "sub_title", "type": "text", "label": "العنوان الفرعي" },
+            { "id": "link", "type": "url", "label": "رابط الزر" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "store-features",
+      "title": "مميزات المتجر",
+      "icon": "salla-icon-shield",
+      "path": "home.features",
+      "fields": [
+        { "id": "background_color", "type": "color", "label": "لون الخلفية", "default": "#f9fafb" },
+        { "id": "text_color", "type": "color", "label": "لون النص", "default": "#1f2937" },
+        {
+          "id": "features_list",
+          "type": "collection",
+          "label": "قائمة المميزات",
+          "fields": [
+            { "id": "title", "type": "text", "label": "العنوان" },
+            { "id": "description", "type": "text", "label": "الوصف" },
+            { "id": "icon", "type": "icon", "label": "الأيقونة" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "featured-categories",
+      "title": "أيقونات التصنيفات",
+      "icon": "salla-icon-categories",
+      "path": "home.categories",
+      "fields": [
+        { "id": "background_color", "type": "color", "label": "لون الخلفية", "default": "#ffffff" },
+        { "id": "text_color", "type": "color", "label": "لون النص", "default": "#111827" },
+        { "id": "title", "type": "text", "label": "عنوان القسم" },
+        {
+          "id": "categories",
+          "type": "collection",
+          "label": "اختر التصنيفات",
+          "fields": [
+            { "id": "category", "type": "category", "label": "التصنيف" },
+            { "id": "image", "type": "image", "label": "أيقونة مخصصة (اختياري)" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "products-grid",
+      "title": "شبكة المنتجات",
+      "icon": "salla-icon-box",
+      "path": "home.products",
+      "fields": [
+        { "id": "background_color", "type": "color", "label": "لون الخلفية", "default": "#ffffff" },
+        { "id": "text_color", "type": "color", "label": "لون النص", "default": "#111827" },
+        { "id": "title", "type": "text", "label": "عنوان القسم" },
+        { "id": "source", "type": "select", "label": "مصدر المنتجات", "options": { "latest": "أحدث المنتجات", "selected": "منتجات مختارة" } },
+        { "id": "limit", "type": "number", "label": "عدد المنتجات", "default": 8 }
+      ]
+    },
+    {
+      "name": "testimonials",
+      "title": "آراء العملاء",
+      "icon": "salla-icon-star",
+      "path": "home.testimonials",
+      "fields": [
+        { "id": "background_color", "type": "color", "label": "لون الخلفية", "default": "#f9fafb" },
+        { "id": "text_color", "type": "color", "label": "لون النص", "default": "#111827" }
+      ]
+    },
+    {
+      "name": "about-us",
+      "title": "من نحن (عن المتجر)",
+      "icon": "salla-icon-info",
+      "path": "home.about-us",
+      "fields": [
+        { "id": "title", "type": "text", "label": "العنوان", "default": "قصة فخامة" },
+        { "id": "content", "type": "textarea", "label": "النص التعريفي" },
+        { "id": "image", "type": "image", "label": "الصورة الجانبية" },
+        { "id": "background_color", "type": "color", "label": "لون الخلفية", "default": "#ffffff" },
+        { "id": "text_color", "type": "color", "label": "لون النص", "default": "#333333" }
+      ]
+    },
+    {
+      "name": "newsletter",
+      "title": "القائمة البريدية",
+      "icon": "salla-icon-mail",
+      "path": "home.newsletter",
+      "fields": [
+        { "id": "background_color", "type": "color", "label": "لون الخلفية", "default": "#fffbeb" },
+        { "id": "text_color", "type": "color", "label": "لون النص", "default": "#111827" }
+      ]
+    }
+  ]
+}
